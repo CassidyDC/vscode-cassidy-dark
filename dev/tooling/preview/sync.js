@@ -3,7 +3,7 @@
  * @file Build a separate preview manifest and link checkout assets into the local development extension.
  */
 
-import { readFile, writeFile, mkdir, lstat, realpath, symlink } from "node:fs/promises";
+import { readFile, writeFile, mkdir, lstat, realpath, symlink, unlink } from "node:fs/promises";
 import { assertFresh, capturePaths, requireStable, withGuards, observeWriter } from "../shared/transactions.js";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -58,10 +58,12 @@ export function logReloadReminder(logger = console) {
  * @param [options] - Options passed to this operation.
  * @param [options.root] - Repository or fixture root; defaults to this checkout.
  * @param [options.extensionDirectory] - Separate preview extension directory; defaults to the local VS Code extension path.
+ * @param [options.repairLinks] - Replace outdated asset symlinks while preserving regular files and directories.
  * @returns Generated manifest path and whether the applied preview changes require a window reload.
  */
 export async function syncDevExtension({
   root = repositoryRoot,
+  repairLinks = false,
   extensionDirectory = join(homedir(), ".vscode/extensions/jacobcassidy.cassidy-dark-dev"),
 } = {}) {
   await requireStable(root);
@@ -239,8 +241,18 @@ export async function syncDevExtension({
         await symlink(sourceDirectory, link, "dir");
         reloadRequired = true;
       } else {
-        if (!linkInfo.isSymbolicLink() || (await realpath(link).catch(() => null)) !== sourceRealPath) {
+        if (!linkInfo.isSymbolicLink()) {
           throw new Error(`Expected a symlink to ${sourceDirectory}: ${link}`);
+        }
+
+        if ((await realpath(link).catch(() => null)) !== sourceRealPath) {
+          if (!repairLinks) {
+            throw new Error(`Expected a symlink to ${sourceDirectory}: ${link}. Run npm run resync.`);
+          }
+
+          await unlink(link);
+          await symlink(sourceDirectory, link, "dir");
+          reloadRequired = true;
         }
       }
     }

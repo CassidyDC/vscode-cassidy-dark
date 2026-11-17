@@ -63,6 +63,7 @@ test("dev extension sync refuses a linked extension directory", async (t) => {
   const project = await createPreviewProject(t);
   await symlink(project.root, project.extensionDirectory, "dir");
   await assert.rejects(syncDevExtension(project), /folder must be a regular directory/);
+  await assert.rejects(syncDevExtension({ ...project, repairLinks: true }), /folder must be a regular directory/);
 });
 
 test("dev extension sync requires manual repair of the old checkout preview link", async (t) => {
@@ -84,6 +85,41 @@ test("dev extension sync requires manual repair of the old checkout preview link
   assert.equal(await realpath(link), await realpath(join(project.root, "dev/preview")));
 });
 
+for (const dangling of [false, true]) {
+  test(`explicit resync repairs all outdated asset links (dangling: ${dangling})`, async (t) => {
+    /** Isolated preview installation with previously valid registrations. */
+    const project = await createPreviewProject(t);
+
+    await syncDevExtension(project);
+
+    for (const directory of ["themes", "preview", "images"]) {
+      /** Existing or missing old target whose contents must remain untouched. */
+      const target = join(project.root, `old-${directory}`);
+
+      if (!dangling) {
+        await mkdir(target);
+        await writeFile(join(target, "retained.txt"), "preserved");
+      }
+
+      await rm(join(project.extensionDirectory, directory));
+      await symlink(target, join(project.extensionDirectory, directory), "dir");
+    }
+
+    assert.equal((await syncDevExtension({ ...project, repairLinks: true })).reloadRequired, true);
+    assert.equal((await syncDevExtension({ ...project, repairLinks: true })).reloadRequired, false);
+
+    for (const directory of ["themes", "preview", "images"]) {
+      assert.equal(
+        await realpath(join(project.extensionDirectory, directory)),
+        await realpath(join(project.root, directory === "preview" ? "dev/preview" : directory)),
+      );
+
+      if (!dangling)
+        assert.equal(await readFile(join(project.root, `old-${directory}/retained.txt`), "utf8"), "preserved");
+    }
+  });
+}
+
 test("dev extension sync refuses a linked manifest without overwriting its target", async (t) => {
   /** Isolated dev/preview/source fixture with cleanup registered by the test. */
   const project = await createPreviewProject(t);
@@ -93,6 +129,7 @@ test("dev extension sync refuses a linked manifest without overwriting its targe
   await mkdir(project.extensionDirectory);
   await symlink(join(project.root, "package.json"), join(project.extensionDirectory, "package.json"));
   await assert.rejects(syncDevExtension(project), /manifest is a symlink/);
+  await assert.rejects(syncDevExtension({ ...project, repairLinks: true }), /manifest is a symlink/);
   assert.equal(await readFile(join(project.root, "package.json"), "utf8"), source);
 });
 
@@ -121,8 +158,10 @@ for (const directory of ["themes", "preview", "images"]) {
 
       await assert.rejects(syncDevExtension(project), /Expected a symlink/);
 
-      if (kind === "directory") assert.equal((await stat(link)).isDirectory(), true);
-      else assert.equal(await readlink(link), target);
+      if (kind === "directory") {
+        await assert.rejects(syncDevExtension({ ...project, repairLinks: true }), /Expected a symlink/);
+        assert.equal((await stat(link)).isDirectory(), true);
+      } else assert.equal(await readlink(link), target);
     });
   }
 }

@@ -82,6 +82,7 @@
     "publish": "bash dev/scripts/release/publish/run-azure-pipeline.sh",
     "recover": "node dev/scripts/release/publish/create-github-release.js",
     "refresh": "node dev/scripts/token-data/update-token-details.js",
+    "resync": "node dev/scripts/themes/resync.js",
     "test": "node --test \"dev/tests/**/*.test.js\"",
     "watch": "node dev/scripts/themes/watch.js",
     "build:dev": "node dev/scripts/themes/build.js --dev",

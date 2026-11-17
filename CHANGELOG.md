@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Added `npm run resync` to refresh the VS Code preview manifest and repair outdated asset symlinks after checkout moves or layout changes.
+
 - Kept bootstrap and refresh schema-capture logs out of terminal progress, retained runtime diagnostics in the cache, and made bootstrap's unresolved registration details opt-in with `--debug`.
 - Updated test fixtures for grouped default variables, mapped bootstrap colors, and versioned schema snapshot directories; aligned variable schemas, refresh provenance validation, and property-fill paths with those formats.
 - Extracted UI fallback inheritance from upstream color registrations during bootstrap and refresh, and preserved shared relationships and history in starter theme details.
@@ -20,7 +22,7 @@ All notable changes to this project are documented in this file.
 - Replaced shared UI definition marker objects with grouped arrays of exact property names, removing `$token` from the shared UI inventory format.
 - Added a seedless shared-token bootstrap from verified VS Code and extension sources, with nonstandard source attribution and guarded all-file application.
 - Aligned semantic shared definitions with the flat category arrays in the previous semantic token reference, and flattened semantic selectors in theme definitions and details.
-- Moved development documentation, scripts, tests, tooling, samples, previews, and local packages under `dev/`; organized shared token inputs under `src/data/tokens/`. Existing preview installations must manually replace their stale `preview` asset symlink before syncing.
+- Moved development documentation, scripts, tests, tooling, samples, previews, and local packages under `dev/`; organized shared token inputs under `src/data/tokens/`. Existing preview installations can repair stale asset symlinks with `npm run resync`.
 
 - Added current-stage and elapsed-time feedback to `refresh`, with an animated terminal spinner, plain redirected progress, and cleanup before completion or errors.
 - Added pinned Linux VS Code screenshot checks for the published Cassidy Dark theme, with representative languages, semantic highlighting off/on, Problems and terminal states, explicit baseline updates, and automatic Ubuntu CI comparison reports.

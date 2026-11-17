@@ -21,7 +21,7 @@ npm run watch
 
 Theme builds generate both groups before applying their combined artifacts, then synchronize the separate `jacobcassidy.cassidy-dark-dev` extension. Its manifest is written directly into `~/.vscode/extensions/jacobcassidy.cassidy-dark-dev/package.json`; checkout assets are linked there. There is no preview manifest in the checkout. Tests inject a temporary destination and never use your installed extension.
 
-After moving to this layout from an earlier checkout, inspect `~/.vscode/extensions/jacobcassidy.cassidy-dark-dev/preview`. If it is a symbolic link to this checkout's old `preview/` directory, remove that link and rerun `npm run build`; synchronization will create a link to `dev/preview/`. Do not remove a real directory or a link to another location.
+After moving the checkout or updating from an earlier layout, run `npm run resync` to refresh the preview manifest and replace outdated `themes`, `preview`, and `images` symlinks. Regular files and directories are preserved. Run **Developer: Reload Window** in VS Code after repairs. If generated themes are missing, run `npm run build` first.
 
 After initial setup, run **Developer: Reload Window**, then choose **Cassidy Dark Preview** or a named preview. Ordinary color changes load live. A magenta reload reminder appears only when registrations or asset setup change. Preview snapshots use **Cassidy Dark Snapshot** labels. `previewName` in a theme's metadata overrides its named preview suffix without changing production labels.
 
@@ -147,6 +147,7 @@ Upstream inventory/category/scope changes are informational proposals, with exac
 | ------------------------------------------ | ------------------------------------------------------------------------------------------- |
 | `npm run build`                            | Prepare/apply both groups and synchronize preview once.                                     |
 | `npm run build:prod` / `npm run build:dev` | Build a selected group, then synchronize current previews.                                  |
+| `npm run resync`                           | Refresh the preview manifest and repair outdated asset symlinks.                            |
 | `npm run build:palette`                    | Generate production palettes without token/shared-data dependencies.                        |
 | `npm run check:generated`                  | Compare prepared artifacts and pending cleanup without writes/sync.                         |
 | `npm run check:theme`                      | Prepare sources once, compare generated artifacts, and validate registrations/assets.       |
