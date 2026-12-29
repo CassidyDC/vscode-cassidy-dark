@@ -1,6 +1,7 @@
 # Directories to ignore
 .cassidydc
 .vscode
+assets
 dev
 docs
 management
