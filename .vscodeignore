@@ -1,6 +1,9 @@
 # Directories to ignore
+.cassidydc
 .vscode
 dev
+docs
+management
 src
 
 # Files to ignore

@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Replaced the extension icon with a new logo: a color wheel whose left half is a C in the theme's text colors and whose right half is a D in its eight code colors.
 - Added `npm run resync` to refresh the VS Code preview manifest and repair outdated asset symlinks after checkout moves or layout changes.
 
 - Kept bootstrap and refresh schema-capture logs out of terminal progress, retained runtime diagnostics in the cache, and made bootstrap's unresolved registration details opt-in with `--debug`.
