@@ -1,3 +1,6 @@
+# Makes `**/` match top-level files too. Lefthook's default needs at least one folder.
+glob_matcher: doublestar
+
 pre-commit:
   parallel: false
   commands:
