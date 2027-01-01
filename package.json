@@ -17,10 +17,10 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jacobcassidy/vscode-cassidy-dark-theme"
+    "url": "https://github.com/CassidyDC/vscode-cassidy-dark"
   },
   "bugs": {
-    "url": "https://github.com/jacobcassidy/vscode-cassidy-dark-theme/issues"
+    "url": "https://github.com/CassidyDC/vscode-cassidy-dark/issues"
   },
   "license": "MIT",
   "keywords": [

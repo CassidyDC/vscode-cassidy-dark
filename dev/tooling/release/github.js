@@ -14,7 +14,7 @@ import { parseStringPromise } from "xml2js";
 
 /** Subprocess adapter and canonical repository. */
 const execute = promisify(execFile),
-  repository = "jacobcassidy/vscode-cassidy-dark-theme";
+  repository = "CassidyDC/vscode-cassidy-dark";
 
 /**
  * Read bounded manifests without extracting archive paths.

@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Updated the README links, the package's repository and issue links, and the release tools to the project's current GitHub address, `CassidyDC/vscode-cassidy-dark`.
 - Fixed the pre-commit checks, which skipped files in the project's top folder, such as `README.md` and `package.json`.
 - Replaced the extension icon with a new logo: a color wheel whose left half is a C in the theme's text colors and whose right half is a D in its eight code colors.
 - Added the Cassidy Dark wordmark, the final logo files in `assets/images/logos/`, and a usage guide in `docs/business/identity/`. The `assets` folder stays out of the extension package.
